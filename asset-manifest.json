@@ -1,10 +1,11 @@
 {
   "files": {
     "main.css": "/static/css/main.44a0481b.css",
-    "main.js": "/static/js/main.3e089476.js",
+    "main.js": "/static/js/main.4ad368bb.js",
     "static/js/787.d7c8b7a3.chunk.js": "/static/js/787.d7c8b7a3.chunk.js",
     "static/media/treloor.png": "/static/media/treloor.e8e6148c9a847f0d3234.png",
     "static/media/ababa-steak.png": "/static/media/ababa-steak.f6a1b79a27400d418166.png",
+    "static/media/coinkplus.png": "/static/media/coinkplus.d52e202cec9ef188e8fb.png",
     "static/media/lyself.png": "/static/media/lyself.9be355a374b50efcfd99.png",
     "static/media/movie-app.png": "/static/media/movie-app.9be2b0c5f088ef045698.png",
     "static/media/inter-all-700-normal.woff": "/static/media/inter-all-700-normal.4caa68a0cd07682d7af5.woff",
@@ -46,11 +47,11 @@
     "static/media/inter-vietnamese-400-normal.woff2": "/static/media/inter-vietnamese-400-normal.789afb71d327988e2fc8.woff2",
     "index.html": "/index.html",
     "main.44a0481b.css.map": "/static/css/main.44a0481b.css.map",
-    "main.3e089476.js.map": "/static/js/main.3e089476.js.map",
+    "main.4ad368bb.js.map": "/static/js/main.4ad368bb.js.map",
     "787.d7c8b7a3.chunk.js.map": "/static/js/787.d7c8b7a3.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.44a0481b.css",
-    "static/js/main.3e089476.js"
+    "static/js/main.4ad368bb.js"
   ]
 }
