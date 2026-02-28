@@ -20,7 +20,7 @@ const ChakraTypeAnimation = chakra(TypeAnimation);
 
 function Header() {
   useEffect(() => {
-    document.title = 'Erick Kartiadi — Web Developer Portfolio';
+    document.title = 'Erick Kartiadi — Software Engineer Portfolio';
   }, []);
 
   const bgImage = useColorModeValue(bgLight, bgDark);
@@ -76,7 +76,7 @@ function Header() {
                     />
                   </Box>
                   <br />
-                  WEB DEVELOPER
+                  Software Engineer
                 </Heading>
               </Box>
               <ButtonContact />
