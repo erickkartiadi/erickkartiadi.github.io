@@ -1,7 +1,7 @@
 import { Flex, SimpleGrid } from '@chakra-ui/react';
 import { FaCss3, FaLaravel, FaReact } from 'react-icons/fa';
 import { IoLogoHtml5, IoLogoJavascript } from 'react-icons/io';
-import { SiChakraui, SiMaterialui, SiNestjs } from 'react-icons/si';
+import { SiChakraui, SiFlutter, SiMaterialui, SiNestjs, SiSupabase } from 'react-icons/si';
 import {
   TbBrandFigma,
   TbBrandFirebase,
@@ -14,12 +14,23 @@ function SectionProject() {
     <Flex flex={1} pt="6">
       <SimpleGrid columns={{ base: 1, md: 2 }} width="100%" spacing="8">
         <Project
+          href="https://coink-plus.vercel.app/"
+          src={require('../../assets/coinkplus.png')}
+          description="A collaborative money tracking application to track finances together with real-time synchronization and powerful collaboration features."
+          name="Coink+"
+          year="2025"
+          brands={[
+            { icon: <SiFlutter />, label: 'Flutter' },
+            { icon: <SiSupabase />, label: 'Supabase ' }
+          ]}
+        />
+        <Project
           href="https://github.com/erickkartiadi/lyself"
           src={require('../../assets/lyself.png')}
           description="Mental health app to help people in dealing with their mental
                   health issues through consultations, communities, and tools."
           name="LYSELF"
-          year="2022 - PRESENT"
+          year="2022"
           brands={[
             { icon: <TbBrandReactNative />, label: 'React Native' },
             { icon: <TbBrandFirebase />, label: 'Firebase' },
@@ -31,7 +42,7 @@ function SectionProject() {
           src={require('../../assets/treloor.png')}
           description="Kanban board for project, workflow and task management (Trello)."
           name="Treloor"
-          year="2021 - PRESENT"
+          year="2021"
           brands={[
             { icon: <FaReact />, label: 'ReactJS' },
             { icon: <SiChakraui />, label: 'Chakra UI' },
