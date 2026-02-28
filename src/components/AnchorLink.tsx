@@ -1,21 +1,26 @@
 import { Link } from '@chakra-ui/react';
-import { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
 interface AnchorLinkProps {
   section: string;
+  onClick?: () => void;
 }
 
-function AnchorLink({ section }: AnchorLinkProps) {
+function AnchorLink({ section, onClick }: AnchorLinkProps) {
   const [anchorTarget, setAnchorTarget] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     setAnchorTarget(document.getElementById(section));
   }, [section]);
 
-  const handleClick = (event: any) => {
-    event.preventDefault();
-    anchorTarget?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  const handleClick = useCallback(
+    (event: React.MouseEvent<HTMLAnchorElement>) => {
+      event.preventDefault();
+      anchorTarget?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      onClick?.();
+    },
+    [anchorTarget, onClick]
+  );
 
   return (
     <Link

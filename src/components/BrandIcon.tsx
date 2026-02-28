@@ -1,11 +1,7 @@
-import { IconButton, IconButtonProps, Tooltip } from '@chakra-ui/react';
+import { IconButton, Tooltip } from '@chakra-ui/react';
+import { BrandIconData } from '../data/portfolio';
 
-export interface BrandIconProps {
-  label: string;
-  icon: IconButtonProps['icon'];
-}
-
-function BrandIcon({ icon, label }: BrandIconProps) {
+function BrandIcon({ icon, label }: BrandIconData) {
   return (
     <Tooltip label={label}>
       <IconButton

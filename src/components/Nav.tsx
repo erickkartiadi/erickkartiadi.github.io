@@ -9,16 +9,19 @@ import {
   VStack
 } from '@chakra-ui/react';
 import { motion, useScroll } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import AnchorLink from './AnchorLink';
 import { ColorModeSwitcher } from './ColorModeSwitcher';
 import MenuToggle from './MenuToggle';
 const MotionFlex = motion(Flex);
 
+const navSections = ['project', 'experience', 'education', 'certification'] as const;
+
 function Nav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
+  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
   const [hidden, setHidden] = useState(false);
   const { scrollY } = useScroll();
@@ -44,15 +47,17 @@ function Nav() {
   };
 
   const [gray200, gray700] = useToken('colors', ['gray.200', 'gray.700']);
+  const borderColor = useColorModeValue(gray200, gray700);
+
   return (
-    <Box w="100%">
+    <Box as="nav" w="100%" aria-label="Main navigation">
       <MotionFlex
         py={{ base: '2', md: '3', lg: '4' }}
         alignSelf="flex-start"
         w="100%"
         backgroundColor="background"
         borderBottom="1px"
-        borderBottomColor={useColorModeValue(gray200, gray700)}
+        borderBottomColor={borderColor}
         position="fixed"
         zIndex={1000}
         variants={variants}
@@ -66,10 +71,9 @@ function Nav() {
               w="100%"
               display={{ base: 'none', md: 'flex' }}
             >
-              <AnchorLink section="project" />
-              <AnchorLink section="experience" />
-              <AnchorLink section="education" />
-              <AnchorLink section="certification" />
+              {navSections.map((section) => (
+                <AnchorLink key={section} section={section} />
+              ))}
             </HStack>
             <MenuToggle isOpen={isMenuOpen} toggle={toggleMenu} />
             <Spacer />
@@ -81,10 +85,9 @@ function Nav() {
             display={{ base: isMenuOpen ? 'flex' : 'none', md: 'none' }}
           >
             <VStack spacing="12" w="100%">
-              <AnchorLink section="project" />
-              <AnchorLink section="experience" />
-              <AnchorLink section="education" />
-              <AnchorLink section="certification" />
+              {navSections.map((section) => (
+                <AnchorLink key={section} section={section} onClick={closeMenu} />
+              ))}
             </VStack>
           </Flex>
         </Container>

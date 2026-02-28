@@ -6,26 +6,29 @@ import {
   LinkBox,
   LinkOverlay,
   Text,
-  useColorModeValue,
-  UseImageProps
+  useColorModeValue
 } from '@chakra-ui/react';
-import BrandIcon, { BrandIconProps } from './BrandIcon';
+import { BrandIconData } from '../data/portfolio';
+import BrandIcon from './BrandIcon';
 
 interface ProjectProps {
   href: string | undefined;
-  src: UseImageProps['src'];
+  src: string;
+  alt: string;
   year: string;
   name: string;
   description: string;
-  brands: BrandIconProps[];
+  brands: BrandIconData[];
 }
 
-function Project({ src, year, name, description, brands, href }: ProjectProps) {
+function Project({ src, alt, year, name, description, brands, href }: ProjectProps) {
+  const hoverColor = useColorModeValue('brand.500', 'brand.200');
+
   return (
-    <Box role="group">
+    <Box as="article" role="group">
       <LinkBox cursor="pointer">
         <AspectRatio borderWidth="1px" maxW="100%" ratio={16 / 9}>
-          <Image objectFit="cover" src={src} />
+          <Image objectFit="cover" src={src} alt={alt} loading="lazy" />
         </AspectRatio>
         <Box py="4">
           <Text fontSize={{ base: 'xl', lg: '2xl' }} color="gray.500">
@@ -34,9 +37,7 @@ function Project({ src, year, name, description, brands, href }: ProjectProps) {
           <LinkOverlay
             isExternal
             href={href}
-            _groupHover={{
-              color: useColorModeValue('brand.500', 'brand.200')
-            }}
+            _groupHover={{ color: hoverColor }}
             transition="all .3s"
             textTransform="uppercase"
             fontWeight="extrabold"
@@ -54,9 +55,9 @@ function Project({ src, year, name, description, brands, href }: ProjectProps) {
         </Box>
       </LinkBox>
       <HStack mt="2" spacing="4">
-        {brands.map(({ icon, label }) => {
-          return <BrandIcon key={label} icon={icon} label={label} />;
-        })}
+        {brands.map(({ icon, label }) => (
+          <BrandIcon key={label} icon={icon} label={label} />
+        ))}
       </HStack>
     </Box>
   );

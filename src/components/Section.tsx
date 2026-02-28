@@ -2,7 +2,7 @@ import {
   Box,
   Container,
   Flex,
-  Text,
+  Heading,
   useColorModeValue
 } from '@chakra-ui/react';
 
@@ -13,25 +13,34 @@ interface SectionProps {
 }
 
 function Section({ id, title, children }: SectionProps) {
+  const brandColor = useColorModeValue('brand.500', 'brand.200');
+
   return (
-    <Container id={id} maxW="container.xl" py="12" flex={1} flexDirection="row">
+    <Container
+      as="section"
+      id={id}
+      maxW="container.xl"
+      py="12"
+      flex={1}
+      flexDirection="row"
+      scrollMarginTop="80px"
+    >
       <Flex>
-        <Box position="sticky" top={0} alignSelf="start" pr="6">
-          <Text
+        <Box position="sticky" top="80px" alignSelf="start" pr="6">
+          <Heading
+            as="h2"
             mt={6}
             style={{
               textOrientation: 'revert',
               writingMode: 'vertical-rl'
             }}
             textTransform="uppercase"
-            colorScheme="brand"
-            textColor="brand"
-            color={useColorModeValue('brand.500', 'brand.200')}
+            color={brandColor}
             fontWeight="extrabold"
             fontSize={{ base: 'md', md: 'lg', lg: 'xl' }}
           >
             {title}
-          </Text>
+          </Heading>
         </Box>
         {children}
       </Flex>

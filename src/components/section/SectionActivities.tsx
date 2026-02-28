@@ -1,18 +1,13 @@
 import { VStack } from '@chakra-ui/react';
-import MyBox from '../MyBox';
+import { activities } from '../../data/portfolio';
+import TimelineCard from '../TimelineCard';
+
 function SectionActivities() {
   return (
     <VStack pt="6" w="100%" spacing="8">
-      <MyBox
-        title="PARTICIPANT IN WEB TECHNOLOGIES"
-        subtitle="13TH NATIONAL SELECTION FOR ASEAN SKILL COMPETITION"
-        caption="20 - 23 August 2019"
-      />
-      <MyBox
-        title="3rd WINNER OF EDUCATIONAL GAME DEV"
-        subtitle="SEA CREATIVE CAMP, NATIONAL STUDENTS SKILLS COMPETITION XXVI"
-        caption="6 - 12 May 2018"
-      />
+      {activities.map((item) => (
+        <TimelineCard key={item.title} {...item} />
+      ))}
     </VStack>
   );
 }

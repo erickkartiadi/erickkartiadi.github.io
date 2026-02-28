@@ -3,7 +3,7 @@ import {
   chakra,
   Container,
   Flex,
-  Text,
+  Heading,
   useColorModeValue,
   VStack
 } from '@chakra-ui/react';
@@ -20,13 +20,15 @@ const ChakraTypeAnimation = chakra(TypeAnimation);
 
 function Header() {
   useEffect(() => {
-    document.title = 'Erick   Portfolio';
+    document.title = 'Erick Kartiadi — Web Developer Portfolio';
   }, []);
 
   const bgImage = useColorModeValue(bgLight, bgDark);
+  const brandColor = useColorModeValue('brand.500', 'brand.200');
 
   return (
     <Box
+      as="header"
       w="100%"
       minH="100vh"
       backgroundImage={bgImage}
@@ -46,16 +48,19 @@ function Header() {
           <Flex alignItems="center" w="100%" justifyContent="center" flex="1">
             <Box alignItems="center" w="100%">
               <Box mb="6">
-                <Text
+                <Heading
+                  as="h1"
                   textAlign="left"
                   fontSize={{ base: '4xl', sm: '5xl', md: '6xl' }}
                   fontWeight="extrabold"
                 >
                   HI, I&apos;M ERICK. <br />
-                  <Text
-                    color={useColorModeValue('brand.500', 'brand.200')}
+                  <Box
                     as="span"
+                    color={brandColor}
                     display="inline-flex"
+                    aria-live="polite"
+                    role="status"
                   >
                     <ChakraTypeAnimation
                       sequence={[
@@ -66,14 +71,13 @@ function Header() {
                         'A CREATIVE',
                         3000
                       ]}
-                      // wrapper="p"
                       repeat={Infinity}
                       fontSize={{ base: '4xl', sm: '5xl', md: '6xl' }}
                     />
-                  </Text>
+                  </Box>
                   <br />
                   WEB DEVELOPER
-                </Text>
+                </Heading>
               </Box>
               <ButtonContact />
             </Box>
