@@ -1,2 +1,0 @@
-"use strict";(self.webpackChunkerickkartiadi=self.webpackChunkerickkartiadi||[]).push([[121],{7121:function(e,r,n){n.r(r);var s=n(9090),a=n(2982),c=n(6311),i=n(184);r.default=function(){return(0,i.jsx)(s.xu,{as:"footer",py:10,backgroundColor:"background",children:(0,i.jsx)(s.W2,{maxW:"container.xl",children:(0,i.jsxs)(s.kC,{flexDir:{base:"column-reverse",md:"row"},alignItems:"center",children:[(0,i.jsx)(a.Z,{}),(0,i.jsx)(s.LZ,{}),(0,i.jsx)(c.Z,{})]})})})}}}]);
-//# sourceMappingURL=121.c1df7a5b.chunk.js.map
