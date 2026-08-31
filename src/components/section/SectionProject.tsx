@@ -1,14 +1,14 @@
-import { Flex, SimpleGrid } from '@chakra-ui/react';
+import { Grid } from '@chakra-ui/react';
 import { projects } from '../../data/portfolio';
 import Project from '../Project';
 
 function SectionProject() {
   return (
-    <Flex flex={1} pt="6">
-      <SimpleGrid columns={{ base: 1, md: 2 }} width="100%" spacing="8">
-        {projects.map((project) => (
+    <Grid templateColumns={{ base: '1fr', md: 'repeat(2, minmax(0, 1fr))' }} gap="8">
+        {projects.map((project, index) => (
           <Project
             key={project.name}
+            featured={index === 0}
             href={project.href}
             src={project.src}
             alt={project.alt}
@@ -18,8 +18,7 @@ function SectionProject() {
             brands={project.brands}
           />
         ))}
-      </SimpleGrid>
-    </Flex>
+    </Grid>
   );
 }
 

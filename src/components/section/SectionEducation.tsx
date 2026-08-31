@@ -4,7 +4,7 @@ import TimelineCard from '../TimelineCard';
 
 function SectionEducation() {
   return (
-    <VStack pt="6" w="100%" spacing="8">
+    <VStack w="100%" spacing="0">
       {education.map((item) => (
         <TimelineCard key={item.title} {...item} />
       ))}

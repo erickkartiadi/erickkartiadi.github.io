@@ -1,4 +1,4 @@
-import { HStack, Icon, Link, useColorModeValue } from '@chakra-ui/react';
+import { HStack, Icon, Link, Text } from '@chakra-ui/react';
 
 import { AiFillDribbbleCircle } from 'react-icons/ai';
 import { IoLogoGithub, IoLogoLinkedin, IoLogoWordpress } from 'react-icons/io';
@@ -10,23 +10,29 @@ const socialLinks = [
   { href: 'https://www.linkedin.com/in/erick-kartiadi/', label: 'LinkedIn', icon: IoLogoLinkedin }
 ];
 
-function SocialIcon() {
-  const hoverColor = useColorModeValue('brand.500', 'brand.200');
-
+function SocialIcon({ compact = false }: { compact?: boolean }) {
   return (
-    <HStack spacing="8" wrap="wrap">
+    <HStack spacing={compact ? '4' : '6'} wrap="wrap">
       {socialLinks.map(({ href, label, icon }) => (
         <Link
           key={label}
           href={href}
           aria-label={label}
-          fontSize="lg"
+          display="inline-flex"
+          alignItems="center"
+          gap="2"
+          minH="44px"
+          minW={compact ? '44px' : undefined}
+          justifyContent="center"
+          fontSize="sm"
           fontWeight="medium"
           isExternal
-          transition="all .3s"
-          _hover={{ color: hoverColor }}
+          color="mutedText"
+          transition="color 180ms ease"
+          _hover={{ color: 'accent', textDecoration: 'none' }}
         >
-          <Icon as={icon} w="10" h="10" />
+          <Icon aria-hidden="true" as={icon} w="5" h="5" />
+          {!compact && <Text>{label}</Text>}
         </Link>
       ))}
     </HStack>

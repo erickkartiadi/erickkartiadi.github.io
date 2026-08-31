@@ -1,5 +1,5 @@
 import { ExternalLinkIcon } from '@chakra-ui/icons';
-import { Box, Link, Text, useColorModeValue, useToken } from '@chakra-ui/react';
+import { Box, Grid, Link, Text } from '@chakra-ui/react';
 
 interface TimelineCardProps {
   title: string;
@@ -14,78 +14,55 @@ function TimelineCard({
   title,
   subtitle,
   caption,
-  backgroundUrl,
   href,
   label
 }: TimelineCardProps) {
-  const [blackAlpha800, whiteAlpha800] = useToken('colors', [
-    'blackAlpha.800',
-    'whiteAlpha.800'
-  ]);
-
-  const linear1 = useColorModeValue(whiteAlpha800, blackAlpha800);
-  const bgColor = useColorModeValue('gray.100', 'gray.900');
-  const brandColor = useColorModeValue('brand.500', 'brand.200');
-  const captionColor = useColorModeValue('gray.600', 'gray.500');
-
   return (
-    <Box
+    <Grid
       as="article"
-      backgroundImage={
-        backgroundUrl !== undefined
-          ? `linear-gradient(${linear1},${linear1}), url(${backgroundUrl})`
-          : undefined
-      }
-      backgroundColor={bgColor}
-      backgroundSize="cover"
-      backgroundPosition="center"
       w="100%"
-      p="6"
-      display="flex"
-      flexDir={{ base: 'column-reverse', md: 'row' }}
-      justifyContent={{ base: 'flex-start', md: 'space-between' }}
-      alignItems={{ base: 'flex-start', md: 'center' }}
+      py={{ base: '6', md: '8' }}
+      borderTop="1px solid"
+      borderColor="border"
+      templateColumns={{ base: '1fr', md: 'minmax(150px, .25fr) minmax(0, 1fr) auto' }}
+      gap={{ base: '3', md: '8' }}
+      alignItems="start"
     >
-      <Box flex={1}>
+      <Text fontFamily="mono" fontSize="sm" color="mutedText">
+        {caption}
+      </Text>
+      <Box>
         <Text
-          textTransform="uppercase"
-          fontSize={{ base: 'lg', md: 'xl', lg: '2xl' }}
-          fontWeight="bold"
+          fontFamily="heading"
+          fontSize={{ base: 'xl', md: '2xl' }}
+          fontWeight="600"
+          letterSpacing="-0.02em"
         >
           {title}
         </Text>
         <Text
-          fontSize={{ base: 'md', md: 'lg', lg: 'xl' }}
-          textTransform="uppercase"
+          mt="1"
+          color="mutedText"
+          fontSize={{ base: 'md', md: 'lg' }}
         >
           {subtitle}
         </Text>
-        {href !== undefined && (
-          <Link
-            mt={3}
-            color={brandColor}
-            display="flex"
-            flexDir="row"
-            alignItems="center"
-            fontSize={{ base: 'md', md: 'lg' }}
-            href={href}
-            isExternal
-          >
-            {label} <ExternalLinkIcon mx={1} />
-          </Link>
-        )}
       </Box>
-      <Box>
-        <Text
-          fontSize={{ base: 'md', lg: 'lg' }}
-          textAlign={{ base: 'left', md: 'right' }}
-          color={captionColor}
-          mb={{ base: '1.5', md: '0' }}
+      {href !== undefined && (
+        <Link
+          minH="44px"
+          display="inline-flex"
+          alignItems="center"
+          color="accent"
+          fontWeight="600"
+          href={href}
+          isExternal
+          _hover={{ textDecoration: 'none' }}
         >
-          {caption}
-        </Text>
-      </Box>
-    </Box>
+          {label} <ExternalLinkIcon ml="2" />
+        </Link>
+      )}
+    </Grid>
   );
 }
 

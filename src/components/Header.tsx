@@ -1,90 +1,57 @@
 import {
   Box,
-  chakra,
   Container,
   Flex,
   Heading,
-  useColorModeValue,
+  Text,
   VStack
 } from '@chakra-ui/react';
 import { useEffect } from 'react';
-import { TypeAnimation } from 'react-type-animation';
 import ButtonContact from './ButtonContact';
 import Nav from './Nav';
 import SocialIcon from './SocialIcon';
 
-import bgDark from '../assets/bg-dark.jpg';
-import bgLight from '../assets/bg-light.jpg';
-
-const ChakraTypeAnimation = chakra(TypeAnimation);
-
 function Header() {
   useEffect(() => {
-    document.title = 'Erick Kartiadi — Software Engineer Portfolio';
+    document.title = 'Erick — Software Engineer Portfolio';
   }, []);
-
-  const bgImage = useColorModeValue(bgLight, bgDark);
-  const brandColor = useColorModeValue('brand.500', 'brand.200');
 
   return (
     <Box
       as="header"
+      id="top"
       w="100%"
-      minH="100vh"
-      backgroundImage={bgImage}
-      backgroundPosition="center"
-      backgroundSize="cover"
-      display="flex"
-      flexDirection="column"
+      pt="72px"
+      backgroundColor="canvas"
     >
       <Nav />
-      <Container
-        maxW="container.xl"
-        display="flex"
-        flexGrow={1}
-        justifyContent="center"
-      >
-        <VStack width="100%">
-          <Flex alignItems="center" w="100%" justifyContent="center" flex="1">
-            <Box alignItems="center" w="100%">
-              <Box mb="6">
-                <Heading
-                  as="h1"
-                  textAlign="left"
-                  fontSize={{ base: '4xl', sm: '5xl', md: '6xl' }}
-                  fontWeight="extrabold"
-                >
-                  HI, I&apos;M ERICK. <br />
-                  <Box
-                    as="span"
-                    color={brandColor}
-                    display="inline-flex"
-                    aria-live="polite"
-                    role="status"
-                  >
-                    <ChakraTypeAnimation
-                      sequence={[
-                        'A PASSIONATE',
-                        1000,
-                        'AN ENTHUSIASTIC',
-                        2000,
-                        'A CREATIVE',
-                        3000
-                      ]}
-                      repeat={Infinity}
-                      fontSize={{ base: '4xl', sm: '5xl', md: '6xl' }}
-                    />
-                  </Box>
-                  <br />
-                  Software Engineer
-                </Heading>
-              </Box>
-              <ButtonContact />
-            </Box>
+      <Container maxW="container.xl" py={{ base: '16', md: '24', lg: '28' }}>
+        <VStack maxW="640px" align="flex-start" spacing="7">
+          <Text color="mutedText" fontWeight="medium" fontSize={{ base: 'md', md: 'lg' }}>
+            Hi, I&apos;m Erick.
+          </Text>
+          <Heading
+            as="h1"
+            maxW="10ch"
+            fontSize={{ base: '5xl', sm: '6xl', lg: '7xl' }}
+            lineHeight={{ base: '0.98', lg: '0.94' }}
+            letterSpacing="-0.045em"
+            fontWeight="600"
+          >
+            Software Engineer
+          </Heading>
+          <Text
+            maxW="54ch"
+            color="mutedText"
+            fontSize={{ base: 'lg', md: 'xl' }}
+            lineHeight="1.7"
+          >
+            Passionate, enthusiastic, and creative.
+          </Text>
+          <Flex gap="5" alignItems="center" flexWrap="wrap">
+            <ButtonContact />
+            <SocialIcon compact />
           </Flex>
-          <Box w="100%" py="4">
-            <SocialIcon />
-          </Box>
         </VStack>
       </Container>
     </Box>

@@ -1,17 +1,22 @@
-import { IconButton, Tooltip } from '@chakra-ui/react';
+import { HStack, Text } from '@chakra-ui/react';
 import { BrandIconData } from '../data/portfolio';
 
 function BrandIcon({ icon, label }: BrandIconData) {
   return (
-    <Tooltip label={label}>
-      <IconButton
-        variant="outline"
-        icon={icon}
-        size="lg"
-        fontSize="2xl"
-        aria-label={label}
-      />
-    </Tooltip>
+    <HStack
+      as="span"
+      spacing="1.5"
+      px="3"
+      py="1.5"
+      border="1px solid"
+      borderColor="border"
+      borderRadius="full"
+      color="mutedText"
+      fontSize="sm"
+    >
+      {icon}
+      <Text as="span">{label}</Text>
+    </HStack>
   );
 }
 

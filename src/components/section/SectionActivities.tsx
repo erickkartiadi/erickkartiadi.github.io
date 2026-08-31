@@ -4,7 +4,7 @@ import TimelineCard from '../TimelineCard';
 
 function SectionActivities() {
   return (
-    <VStack pt="6" w="100%" spacing="8">
+    <VStack w="100%" spacing="0">
       {activities.map((item) => (
         <TimelineCard key={item.title} {...item} />
       ))}

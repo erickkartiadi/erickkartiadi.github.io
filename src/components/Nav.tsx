@@ -3,95 +3,91 @@ import {
   Container,
   Flex,
   HStack,
+  Link,
   Spacer,
-  useColorModeValue,
-  useToken,
   VStack
 } from '@chakra-ui/react';
-import { motion, useScroll } from 'framer-motion';
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import AnchorLink from './AnchorLink';
 import { ColorModeSwitcher } from './ColorModeSwitcher';
 import MenuToggle from './MenuToggle';
-const MotionFlex = motion(Flex);
 
-const navSections = ['project', 'experience', 'education', 'certification'] as const;
+const navSections = [
+  { id: 'project', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+  { id: 'certification', label: 'Certifications' }
+] as const;
 
 function Nav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
-  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
-
-  const [hidden, setHidden] = useState(false);
-  const { scrollY } = useScroll();
-
-  function update() {
-    if (scrollY.get() < scrollY?.getPrevious()) {
-      setHidden(false);
-    } else if (
-      scrollY?.get() > 100 &&
-      scrollY?.get() > scrollY?.getPrevious()
-    ) {
-      setHidden(true);
-    }
-  }
-
-  useEffect(() => {
-    return scrollY.onChange(() => update());
-  });
-
-  const variants = {
-    visible: { opacity: 1, y: 0 },
-    hidden: { opacity: 0, y: -99 }
+  const closeMenu = (section: string) => {
+    setIsMenuOpen(false);
+    document.getElementById(`${section}-heading`)?.focus();
   };
 
-  const [gray200, gray700] = useToken('colors', ['gray.200', 'gray.700']);
-  const borderColor = useColorModeValue(gray200, gray700);
-
   return (
-    <Box as="nav" w="100%" aria-label="Main navigation">
-      <MotionFlex
-        py={{ base: '2', md: '3', lg: '4' }}
-        alignSelf="flex-start"
-        w="100%"
-        backgroundColor="background"
-        borderBottom="1px"
-        borderBottomColor={borderColor}
-        position="fixed"
-        zIndex={1000}
-        variants={variants}
-        animate={hidden ? 'hidden' : 'visible'}
-        transition={{ ease: 'easeInOut', duration: 0.3 }}
-      >
+    <Box
+      as="nav"
+      w="100%"
+      aria-label="Main navigation"
+      position="fixed"
+      top="0"
+      zIndex="1000"
+      backgroundColor="canvas"
+      borderBottom="1px solid"
+      borderColor="border"
+    >
+      <Flex py="3" minH="72px" alignItems="center">
         <Container maxW="container.xl">
-          <Flex w="100%">
-            <HStack
-              spacing="12"
-              w="100%"
-              display={{ base: 'none', md: 'flex' }}
+          <Flex w="100%" alignItems="center">
+            <Link
+              href="#top"
+              minH="44px"
+              display="inline-flex"
+              alignItems="center"
+              fontFamily="heading"
+              fontWeight="700"
+              letterSpacing="-0.02em"
+              _hover={{ textDecoration: 'none', color: 'accent' }}
             >
-              {navSections.map((section) => (
-                <AnchorLink key={section} section={section} />
+              Erick
+            </Link>
+            <Spacer />
+            <HStack spacing="7" display={{ base: 'none', md: 'flex' }}>
+              {navSections.map(({ id, label }) => (
+                <AnchorLink key={id} section={id} label={label} />
               ))}
             </HStack>
-            <MenuToggle isOpen={isMenuOpen} toggle={toggleMenu} />
-            <Spacer />
-            <ColorModeSwitcher />
+            <ColorModeSwitcher ml={{ base: '2', md: '4' }} />
+            <MenuToggle
+              isOpen={isMenuOpen}
+              toggle={toggleMenu}
+              controls="mobile-menu"
+            />
           </Flex>
           <Flex
+            id="mobile-menu"
             w="100%"
-            py="2"
+            pt="5"
+            pb="3"
             display={{ base: isMenuOpen ? 'flex' : 'none', md: 'none' }}
           >
-            <VStack spacing="12" w="100%">
-              {navSections.map((section) => (
-                <AnchorLink key={section} section={section} onClick={closeMenu} />
+            <VStack spacing="2" w="100%" align="stretch">
+              {navSections.map(({ id, label }) => (
+                <AnchorLink
+                  key={id}
+                  section={id}
+                  label={label}
+                  onClick={() => closeMenu(id)}
+                />
               ))}
             </VStack>
           </Flex>
         </Container>
-      </MotionFlex>
+      </Flex>
     </Box>
   );
 }

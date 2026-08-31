@@ -1,36 +1,25 @@
 import { Link } from '@chakra-ui/react';
-import React, { useCallback, useEffect, useState } from 'react';
 
 interface AnchorLinkProps {
   section: string;
+  label: string;
   onClick?: () => void;
 }
 
-function AnchorLink({ section, onClick }: AnchorLinkProps) {
-  const [anchorTarget, setAnchorTarget] = useState<HTMLElement | null>(null);
-
-  useEffect(() => {
-    setAnchorTarget(document.getElementById(section));
-  }, [section]);
-
-  const handleClick = useCallback(
-    (event: React.MouseEvent<HTMLAnchorElement>) => {
-      event.preventDefault();
-      anchorTarget?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      onClick?.();
-    },
-    [anchorTarget, onClick]
-  );
-
+function AnchorLink({ section, label, onClick }: AnchorLinkProps) {
   return (
     <Link
       href={`#${section}`}
-      textTransform="capitalize"
-      fontSize="lg"
+      minH="44px"
+      display="inline-flex"
+      alignItems="center"
+      fontSize="sm"
       fontWeight="medium"
-      onClick={handleClick}
+      color="mutedText"
+      onClick={onClick}
+      _hover={{ color: 'text', textDecoration: 'none' }}
     >
-      {section}
+      {label}
     </Link>
   );
 }

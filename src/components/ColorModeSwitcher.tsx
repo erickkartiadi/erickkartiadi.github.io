@@ -18,9 +18,11 @@ export const ColorModeSwitcher: React.FC<ColorModeSwitcherProps> = (props) => {
   return (
     <Tooltip label={`Switch to ${text} mode`}>
       <IconButton
+        minW="48px"
+        minH="48px"
         fontSize="2xl"
         variant="ghost"
-        color="current"
+        color="text"
         marginLeft="2"
         onClick={toggleColorMode}
         icon={<SwitchIcon />}
