@@ -39,3 +39,24 @@ test('exposes and closes the mobile navigation menu', async () => {
   );
   expect(projectsHeading).toHaveFocus();
 });
+
+test('returns focus to the menu button on Escape', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  const toggle = screen.getByRole('button', { name: 'Open menu' });
+  await user.click(toggle);
+  await user.tab();
+  await user.keyboard('{Escape}');
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  expect(toggle).toHaveFocus();
+});
+
+test('offers a public preview and separates featured work from older projects', async () => {
+  render(<App />);
+  const order = await screen.findByRole('link', { name: 'OrderKita' });
+  expect(order).toHaveAttribute('href', 'https://orderkita.vercel.app/');
+  expect(screen.getByRole('link', { name: 'Preview dashboard' })).toHaveAttribute(
+    'href', screen.getByAltText(/OrderKita/).getAttribute('src')
+  );
+  expect(screen.getByText('Treloor').closest('section')).toHaveAttribute('id', 'archive');
+});

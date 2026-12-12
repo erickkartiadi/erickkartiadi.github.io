@@ -5,7 +5,8 @@ import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/600.css';
 import '@fontsource/space-grotesk/700.css';
 
-import { Box, ChakraProvider, Divider, Link, Spinner, Center } from '@chakra-ui/react';
+import { ChakraProvider } from '@chakra-ui/provider';
+import { Box, Divider, Link, Spinner, Center } from '@chakra-ui/react';
 import { lazy, Suspense } from 'react';
 import Header from './components/Header';
 import Section from './components/Section';
@@ -49,6 +50,9 @@ export const App = () => (
           </Section>
           <Section id="experience" title="Experience">
             <SectionExperience />
+          </Section>
+          <Section id="archive" title="Other projects">
+            <SectionProject archive />
           </Section>
           <Section id="education" title="Education">
             <SectionEducation />

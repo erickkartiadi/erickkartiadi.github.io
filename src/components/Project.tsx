@@ -5,23 +5,13 @@ import {
   Flex,
   HStack,
   Image,
+  Link,
   LinkBox,
   LinkOverlay,
   Text
 } from '@chakra-ui/react';
-import { BrandIconData } from '../data/portfolio';
+import type { ProjectData } from '../data/portfolio';
 import BrandIcon from './BrandIcon';
-
-interface ProjectProps {
-  href: string | undefined;
-  src: string;
-  alt: string;
-  year: string;
-  name: string;
-  description: string;
-  brands: BrandIconData[];
-  featured?: boolean;
-}
 
 function Project({
   src,
@@ -31,14 +21,15 @@ function Project({
   description,
   brands,
   href,
+  preview,
   featured = false
-}: ProjectProps) {
+}: ProjectData & { featured?: boolean }) {
   return (
-    <Box as="article" role="group" gridColumn={featured ? { md: '1 / -1' } : undefined}>
+    <Box as="article" data-group="" gridColumn={featured ? { md: '1 / -1' } : undefined}>
       <LinkBox
         h="100%"
         display="grid"
-        gridTemplateColumns={featured ? { base: '1fr', md: 'minmax(0, 1.45fr) minmax(280px, .55fr)' } : '1fr'}
+        gridTemplateColumns={featured ? { base: '1fr', lg: '1.4fr 1fr' } : '1fr'}
         backgroundColor="surface"
         border="1px solid"
         borderColor="border"
@@ -53,7 +44,7 @@ function Project({
             objectFit="cover"
             src={src}
             alt={alt}
-            loading="lazy"
+            loading={featured ? 'eager' : 'lazy'}
             transition="transform 220ms ease"
             _groupHover={{ transform: 'scale(1.015)' }}
           />
@@ -63,7 +54,9 @@ function Project({
             <Text fontFamily="mono" fontSize="sm">
               {year}
             </Text>
-            <ExternalLinkIcon aria-hidden="true" />
+            <Text fontSize="sm">
+              {href.startsWith('https://github.com/') ? 'Source code' : 'Open app'} <ExternalLinkIcon aria-hidden="true" />
+            </Text>
           </HStack>
           <LinkOverlay
             isExternal
@@ -85,6 +78,11 @@ function Project({
           >
             {description}
           </Text>
+          {preview != null && (
+            <Link href={src} isExternal color="accent" fontWeight="600" alignSelf="start" mt="2" py="2">
+              {preview} <ExternalLinkIcon />
+            </Link>
+          )}
           <HStack mt="auto" pt="6" spacing="2" flexWrap="wrap">
             {brands.map(({ icon, label }) => (
               <BrandIcon key={label} icon={icon} label={label} />

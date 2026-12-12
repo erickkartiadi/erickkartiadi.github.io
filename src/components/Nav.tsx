@@ -7,7 +7,7 @@ import {
   Spacer,
   VStack
 } from '@chakra-ui/react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import AnchorLink from './AnchorLink';
 import { ColorModeSwitcher } from './ColorModeSwitcher';
 import MenuToggle from './MenuToggle';
@@ -22,6 +22,7 @@ const navSections = [
 function Nav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const menuButton = useRef<HTMLButtonElement>(null);
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = (section: string) => {
     setIsMenuOpen(false);
@@ -33,6 +34,15 @@ function Nav() {
       as="nav"
       w="100%"
       aria-label="Main navigation"
+      onKeyDown={(event) => {
+        if (isMenuOpen && event.key === 'Escape') {
+          setIsMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsMenuOpen(false);
+      }}
       position="fixed"
       top="0"
       zIndex="1000"
@@ -63,6 +73,7 @@ function Nav() {
             </HStack>
             <ColorModeSwitcher ml={{ base: '2', md: '4' }} />
             <MenuToggle
+              buttonRef={menuButton}
               isOpen={isMenuOpen}
               toggle={toggleMenu}
               controls="mobile-menu"

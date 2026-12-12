@@ -14,7 +14,7 @@ function BrandIcon({ icon, label }: BrandIconData) {
       color="mutedText"
       fontSize="sm"
     >
-      {icon}
+      <span aria-hidden="true">{icon}</span>
       <Text as="span">{label}</Text>
     </HStack>
   );

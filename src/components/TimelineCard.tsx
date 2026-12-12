@@ -1,22 +1,16 @@
 import { ExternalLinkIcon } from '@chakra-ui/icons';
 import { Box, Grid, Link, Text } from '@chakra-ui/react';
 
-interface TimelineCardProps {
-  title: string;
-  subtitle: string;
-  caption: string;
-  backgroundUrl?: string;
-  href?: string;
-  label?: string;
-}
+import type { TimelineCardData } from '../data/portfolio';
 
 function TimelineCard({
   title,
   subtitle,
   caption,
+  highlights,
   href,
   label
-}: TimelineCardProps) {
+}: TimelineCardData) {
   return (
     <Grid
       as="article"
@@ -24,7 +18,7 @@ function TimelineCard({
       py={{ base: '6', md: '8' }}
       borderTop="1px solid"
       borderColor="border"
-      templateColumns={{ base: '1fr', md: 'minmax(150px, .25fr) minmax(0, 1fr) auto' }}
+      templateColumns={{ base: '1fr', md: 'max(150px, 19%) minmax(0, 1fr) auto' }}
       gap={{ base: '3', md: '8' }}
       alignItems="start"
     >
@@ -47,6 +41,11 @@ function TimelineCard({
         >
           {subtitle}
         </Text>
+        {highlights != null && (
+          <Box as="ul" mt="4" pl="5" maxW="72ch" lineHeight="1.65">
+            {highlights.map((point) => <Text as="li" mb="2" key={point}>{point}</Text>)}
+          </Box>
+        )}
       </Box>
       {href !== undefined && (
         <Link
@@ -56,6 +55,7 @@ function TimelineCard({
           color="accent"
           fontWeight="600"
           href={href}
+          aria-label={`${label} for ${title}`}
           isExternal
           _hover={{ textDecoration: 'none' }}
         >

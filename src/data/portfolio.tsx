@@ -25,7 +25,8 @@ export interface BrandIconData {
 
 // ─── Project Type & Data ─────────────────────────────────
 export interface ProjectData {
-  href: string | undefined;
+  href: string;
+  preview?: string;
   src: string;
   alt: string;
   year: string;
@@ -36,12 +37,13 @@ export interface ProjectData {
 
 export const projects: ProjectData[] = [
   {
-    href: 'https://coink-plus.vercel.app/',
+    href: 'https://orderkita.vercel.app/',
     src: require('../assets/orderkita.png'),
     alt: 'OrderKita web-based operations system for Indonesian maker SMBs screenshot',
     description:
-      'OrderKita is a web-based operations system for Indonesian maker SMBs—such as home bakeries, hampers sellers, florists, and small food businesses.',
+      'I built OrderKita for Indonesian makers to manage orders, costs and invoices. Packing an order deducts its components from stock exactly once, even after repeated updates.',
     name: 'OrderKita',
+    preview: 'Preview dashboard',
     year: '2026',
     brands: [
       { icon: <SiNextdotjs />, label: 'Next.js' },
@@ -54,7 +56,7 @@ export const projects: ProjectData[] = [
     src: require('../assets/coinkplus.png'),
     alt: 'Coink+ collaborative money tracking application screenshot',
     description:
-      'A collaborative money tracking application to track finances together with real-time synchronization and powerful collaboration features.',
+      'I built shared budgets for families and small businesses. Supabase functions track who owes what and record repayments between members.',
     name: 'Coink+',
     year: '2025',
     brands: [
@@ -67,7 +69,7 @@ export const projects: ProjectData[] = [
     src: require('../assets/lyself.png'),
     alt: 'Lyself mental health application screenshot',
     description:
-      'Mental health app to help people in dealing with their mental health issues through consultations, communities, and tools.',
+      'A mobile app that brings mental health consultations, peer communities and self-care tools together.',
     name: 'Lyself',
     year: '2022',
     brands: [
@@ -81,7 +83,7 @@ export const projects: ProjectData[] = [
     src: require('../assets/treloor.png'),
     alt: 'Treloor kanban board application screenshot',
     description:
-      'Kanban board for project, workflow and task management (Trello).',
+      'A kanban board for organizing tasks and tracking project progress.',
     name: 'Treloor',
     year: '2021',
     brands: [
@@ -105,7 +107,7 @@ export const projects: ProjectData[] = [
     src: require('../assets/ababa-steak.png'),
     alt: 'Ababa Steak landing page redesign screenshot',
     description:
-      'Abuba Steak landing page redesign, displays various menus that are currently being promoted or are currently popular and book a reservation.',
+      'Restaurant website with seasonal menus and table reservations.',
     name: 'Ababa Steak',
     year: '2021',
     brands: [
@@ -130,7 +132,7 @@ export const projects: ProjectData[] = [
     href: 'https://erickkartiadi.github.io/movie-app/',
     src: require('../assets/movie-app.png'),
     alt: 'Movie News search website screenshot',
-    description: 'Website for searching movies and show movie details',
+    description: 'Search for movies and explore their details.',
     name: 'Movie News',
     year: '2020',
     brands: [
@@ -157,6 +159,7 @@ export interface TimelineCardData {
   title: string;
   subtitle: string;
   caption: string;
+  highlights?: string[];
   backgroundUrl?: string;
   href?: string;
   label?: string;
@@ -166,12 +169,31 @@ export const experiences: TimelineCardData[] = [
   {
     title: 'System Analyst',
     subtitle: 'PT Tera Multi Wahana',
-    caption: 'Feb 2023 - Present'
+    caption: 'Aug 2024 – Present',
+    highlights: [
+      'I design distribution systems and lead four programmers, from effort estimates to code reviews.',
+      'I built SQL Server reporting for sales, inventory and discounts using Analysis Services.',
+      'I reduced morning sync delays for field sales teams by preparing their mobile data before peak hours.'
+    ]
   },
   {
-    title: 'Assistant Network Administrator (Intern)',
-    subtitle: 'PT ANGKASA PURA II',
-    caption: 'Nov 2019 - Dec 2019'
+    title: 'Software Engineer',
+    subtitle: 'PT Tera Multi Wahana',
+    caption: 'Aug 2023 – Jul 2024',
+    highlights: [
+      'I developed desktop and mobile tools for purchasing, inventory, sales and offline order entry.',
+      'I built web workflows for distributor onboarding, closures and promotion approvals.'
+    ]
+  },
+  {
+    title: 'Software Engineer Intern',
+    subtitle: 'PT Tera Multi Wahana',
+    caption: 'Feb – Jul 2023'
+  },
+  {
+    title: 'Network Administrator Intern',
+    subtitle: 'PT Angkasa Pura II',
+    caption: 'Oct – Dec 2019'
   }
 ];
 

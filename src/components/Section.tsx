@@ -12,14 +12,13 @@ function Section({ id, title, children }: SectionProps) {
       as="section"
       id={id}
       maxW="container.xl"
-      py={{ base: '16', md: '24' }}
-      scrollMarginTop="72px"
+      py={{ base: '8', md: '12' }}
     >
       <Heading
         as="h2"
         id={`${id}-heading`}
         tabIndex={-1}
-        mb={{ base: '8', md: '12' }}
+        mb={{ base: '6', md: '8' }}
         fontWeight="600"
         fontSize={{ base: '4xl', md: '5xl' }}
         letterSpacing="-0.035em"
